@@ -1,0 +1,29 @@
+﻿{
+    "manifest_version":  3,
+    "name":  "Tab Helper: Info \u0026 Notes",
+    "version":  "0.1.0",
+    "description":  "View current tab info, copy URL, and save quick notes per site.",
+    "action":  {
+                   "default_title":  "Tab Helper",
+                   "default_popup":  "popup.html"
+               },
+    "permissions":  [
+                        "activeTab",
+                        "tabs",
+                        "storage"
+                    ],
+    "background":  {
+                       "service_worker":  "background.js"
+                   },
+    "content_scripts":  [
+                            {
+                                "matches":  [
+                                                "*://e-invoicing.taxservice.am/acc-doc-goods/update/*"
+                                            ],
+                                "js":  [
+                                           "content.js"
+                                       ],
+                                "run_at":  "document_idle"
+                            }
+                        ]
+}
